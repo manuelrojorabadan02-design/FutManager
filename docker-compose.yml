@@ -1,0 +1,17 @@
+services:
+  mysql:
+    image: mysql:8
+    container_name: futmanager_mysql
+    restart: always
+    environment:
+      MYSQL_DATABASE: futmanager
+      MYSQL_USER: futmanager_user
+      MYSQL_PASSWORD: futmanager_pass
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3310:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+volumes:
+  mysql_data:
